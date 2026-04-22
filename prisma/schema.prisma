@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+
+// model animals {
+//   id           Int     @id @default(autoincrement())
+//   name         String  @db.VarChar(255)
+//   englishName String  @db.VarChar(255)@map("english_name")
+//   // @map sirve para ponerle en prisma el nombre que quieres, el AS de sql
+//   sciName     String  @db.VarChar(255)@map("sci_name")
+//   diet         String?
+//   lifestyle   String? @db.VarChar(20)
+//   location     String?
+//   slogan       String?
+//   group       String? @db.VarChar(255)@map("group_name")
+//   image        String?
+// }
+
+
+enum Lifestyle {
+  Diurno // Sí le afectan las mayúsculas, así lo detecta correctamente
+  Nocturno
+}
+
+model Animal {
+  id           Int     @id @default(autoincrement())
+  name         String  @db.VarChar(255)
+  englishName String  @db.VarChar(255)@map("english_name")
+  // @map sirve para ponerle en prisma el nombre que quieres, el AS de sql
+  sciName     String  @db.VarChar(255)@map("sci_name")
+  diet         String?
+  lifestyle   Lifestyle?
+  location     String?
+  slogan       String?
+  group       String? @db.VarChar(255)@map("group_name")
+  image        String?
+  created_at   DateTime @default(dbgenerated("(now())")) @db.Timestamp(0) @ignore 
+  // Para que me rellene automáticamente en la base de datos cuando creemos un nuevo animal. 
+  //Ignore se pone para que no se vea reflejado en el Modelo pero nuestro modelo si entenderá que cree un nuevo animal.
+  update_at   DateTime @default(dbgenerated("(now())")) @db.Timestamp(0) @ignore // Lo mismo pero para modificar
+
+@@map("animals")  // Para indicar que he mapeado animals por Animal
+}
+
