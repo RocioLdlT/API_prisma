@@ -1,0 +1,1 @@
+// Copiar seed que realizaremos con funciones de prisma
